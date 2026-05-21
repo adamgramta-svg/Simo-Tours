@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed (Simo) - Tourist Transport Morocco</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #c75b39;
+            --primary-dark: #a0482e;
+            --secondary: #d4a574;
+            --gold: #c9a961;
+            --dark: #1a1a2e;
+            --light: #faf8f5;
+            --sand: #f5e6d3;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--dark);
+            background: var(--light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .mobile-menu {
+            display: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26,26,46,0.7) 0%, rgba(199,91,57,0.4) 100%),
+                        url('https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=1920') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .hero-badges {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 2px solid var(--primary);
+        }
+
+        .cta-button:hover {
+            background: transparent;
+            color: var(--gold);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            color: var(--gold);
+            font-size: 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 60px;
+            height: 3px;
+            background: var(--primary);
+            margin: 1rem auto;
+            border-radius: 2px;
+        }
+
+        /* Services */
+        .services {
+            background: var(--sand);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            border-bottom-color: var(--primary);
+        }
+
+        .service-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: #fff;
+            font-size: 1.8rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* About */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .about-images img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            transition: transform 0.3s;
+        }
+
+        .about-images img:hover {
+            transform: scale(1.05);
+        }
+
+        .about-images img:first-child {
+            grid-column: span 2;
+            height: 250px;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 1.5rem;
+        }
+
+        .features-list li {
+            padding: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            color: #444;
+        }
+
+        .features-list i {
+            color: var(--primary);
+        }
+
+        /* Destinations */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .destination-card {
+            position: relative;
+            border-radius: 16px;
+            overflow: hidden;
+            height: 350px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            padding: 2rem;
+            color: #fff;
+        }
+
+        .destination-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+
+        /* Reviews */
+        .reviews {
+            background: var(--dark);
+            color: #fff;
+        }
+
+        .reviews .section-header h2 {
+            color: #fff;
+        }
+
+        .reviews .section-header p {
+            color: #aaa;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .review-card {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            background: rgba(255,255,255,0.08);
+            transform: translateY(-4px);
+        }
+
+        .review-stars {
+            color: var(--gold);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #ddd;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .reviewer-info span {
+            font-size: 0.85rem;
+            color: #aaa;
+        }
+
+        .add-review {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .review-form {
+            max-width: 600px;
+            margin: 2rem auto 0;
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #ddd;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: #888;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-btn {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Contact */
+        .contact {
+            background: var(--sand);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .contact-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: #fff;
+            font-size: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .contact-card a:hover {
+            color: var(--primary-dark);
+        }
+
+        .contact-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #fff;
+            padding: 3rem 2rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .footer-tagline {
+            color: #aaa;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 2rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .about-images {
+                order: -1;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <div class="logo">MOHAMED <span>(Simo)</span></div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#destinations">Destinations</a></li>
+                <li><a href="#reviews">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="mobile-menu" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badges">
+                <span class="badge"><i class="fas fa-check-circle"></i> Professional Driver</span>
+                <span class="badge"><i class="fas fa-shield-alt"></i> Safe & Reliable</span>
+                <span class="badge"><i class="fas fa-star"></i> 10+ Years Experience</span>
+            </div>
+            <h1>Discover Morocco with <span>Mohamed (Simo)</span></h1>
+            <p class="hero-subtitle">Your trusted guide for unforgettable journeys across Morocco. Excursions, city tours, circuits, and private transfers — tailored just for you.</p>
+            <a href="https://wa.me/212667647308" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> Book Now on WhatsApp
+            </a>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Our Services</h2>
+                <div class="divider"></div>
+                <p>Everything you need for a perfect Moroccan adventure, from city visits to desert excursions.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-route"></i>
+                    </div>
+                    <h3>Excursions</h3>
+                    <p>Day trips and multi-day excursions to Morocco's most stunning locations — Atlas Mountains, Sahara Desert, coastal towns, and hidden gems.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3>City Visits</h3>
+                    <p>Guided tours of Marrakech, Casablanca, Fes, Rabat, and more. Explore medinas, palaces, gardens, and local markets with an expert.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <h3>Circuits</h3>
+                    <p>Customized travel circuits across Morocco. From imperial cities to the blue streets of Chefchaouen — designed around your interests.</p>
+                </div>
+                <div class="service-card fade-in">
+                    <div class="service-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Transfers</h3>
+                    <p>Airport pickups, hotel transfers, and inter-city transport. Comfortable, air-conditioned vehicles with a professional driver.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h2>Your Journey, <span style="color: var(--primary);">Our Passion</span></h2>
+                    <p>Hello! I'm Mohamed, but everyone calls me <strong>Simo</strong>. Born and raised in Morocco, I've spent over a decade sharing the beauty of my country with visitors from around the world.</p>
+                    <p>I don't just drive — I curate experiences. Whether you want to get lost in the vibrant souks of Marrakech, ride camels at sunset in the Sahara, or discover secret waterfalls in the Atlas Mountains, I'm here to make it happen safely and memorably.</p>
+                    <ul class="features-list">
+                        <li><i class="fas fa-check"></i> Fluent in Arabic, French & English</li>
+                        <li><i class="fas fa-check"></i> Licensed & experienced driver</li>
+                        <li><i class="fas fa-check"></i> Modern, air-conditioned vehicle</li>
+                        <li><i class="fas fa-check"></i> Flexible, personalized itineraries</li>
+                        <li><i class="fas fa-check"></i> 24/7 availability for travelers</li>
+                    </ul>
+                </div>
+                <div class="about-images fade-in">
+                    <img src="https://images.unsplash.com/photo-1489749798305-4fea3ae63d43?w=600" alt="Moroccan medina">
+                    <img src="https://images.unsplash.com/photo-1542401886-65d6c61db217?w=400" alt="Sahara desert">
+                    <img src="https://images.unsplash.com/photo-1512958789358-4dac0f43073a?w=400" alt="Atlas mountains">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section class="destinations" id="destinations">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Popular Destinations</h2>
+                <div class="divider"></div>
+                <p>Explore Morocco's most iconic and breathtaking locations with a local expert.</p>
+            </div>
+            <div class="destinations-grid">
+                <div class="destination-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1597212618440-806262de4f6b?w=600" alt="Marrakech">
+                    <div class="destination-overlay">
+                        <h3>Marrakech</h3>
+                        <p>The Red City — medinas, palaces, and the famous Jemaa el-Fnaa square.</p>
+                    </div>
+                </div>
+                <div class="destination-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1509023464722-18d996393ca8?w=600" alt="Sahara Desert">
+                    <div class="destination-overlay">
+                        <h3>Sahara Desert</h3>
+                        <p>Merzouga dunes, camel treks, and magical nights under the stars.</p>
+                    </div>
+                </div>
+                <div class="destination-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1564507004663-b6dfb3c824d5?w=600" alt="Chefchaouen">
+                    <div class="destination-overlay">
+                        <h3>Chefchaouen</h3>
+                        <p>The Blue Pearl — stunning blue-washed streets in the Rif Mountains.</p>
+                    </div>
+                </div>
+                <div class="destination-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1553603227-2358e3a6d426?w=600" alt="Fes">
+                    <div class="destination-overlay">
+                        <h3>Fes</h3>
+                        <p>Ancient medina, leather tanneries, and the world's oldest university.</p>
+                    </div>
+                </div>
+                <div class="destination-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1539020140153-e479b8c22e70?w=600" alt="Atlas Mountains">
+                    <div class="destination-overlay">
+                        <h3>Atlas Mountains</h3>
+                        <p>Berber villages, trekking trails, and Ouzoud waterfalls.</p>
+                    </div>
+                </div>
+                <div class="destination-card fade-in">
+                    <img src="https://images.unsplash.com/photo-1577147440896-23d780a00812?w=600" alt="Essaouira">
+                    <div class="destination-overlay">
+                        <h3>Essaouira</h3>
+                        <p>Coastal charm, historic ramparts, and fresh seafood by the Atlantic.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="reviews">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>What Travelers Say</h2>
+                <div class="divider" style="background: var(--gold);"></div>
+                <p>Real experiences from real guests who explored Morocco with Simo.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Simo made our trip to Morocco absolutely unforgettable. He took us to places we never would have found on our own. The Sahara excursion was the highlight of our lives!"</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">SM</div>
+                        <div class="reviewer-info">
+                            <h4>Sarah & Mike</h4>
+                            <span>From USA · Sahara Circuit</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Professional, punctual, and incredibly knowledgeable. Simo speaks perfect English and knows every hidden corner of Marrakech. Highly recommended!"</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">JL</div>
+                        <div class="reviewer-info">
+                            <h4>James L.</h4>
+                            <span>From UK · Marrakech City Tour</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card fade-in">
+                    <div class="review-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <p class="review-text">"We booked Simo for a 5-day circuit around Morocco. The car was comfortable, the itinerary was flexible, and his recommendations for restaurants were spot on."</p>
+                    <div class="reviewer">
+                        <div class="reviewer-avatar">EF</div>
+                        <div class="reviewer-info">
+                            <h4>Elena F.</h4>
+                            <span>From Italy · Grand Morocco Circuit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="add-review fade-in">
+                <h3 style="font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 0.5rem;">Share Your Experience</h3>
+                <p style="color: #aaa; margin-bottom: 1.5rem;">Had a great trip with Simo? Leave a review and help future travelers!</p>
+
+                <div class="review-form">
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" placeholder="e.g. John Smith">
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" placeholder="e.g. France">
+                    </div>
+                    <div class="form-group">
+                        <label for="tour">Tour Type</label>
+                        <select id="tour">
+                            <option>Excursion</option>
+                            <option>City Visit</option>
+                            <option>Circuit</option>
+                            <option>Transfer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="rating">Rating</label>
+                        <select id="rating">
+                            <option>⭐⭐⭐⭐⭐ (5 Stars)</option>
+                            <option>⭐⭐⭐⭐ (4 Stars)</option>
+                            <option>⭐⭐⭐ (3 Stars)</option>
+                            <option>⭐⭐ (2 Stars)</option>
+                            <option>⭐ (1 Star)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Review</label>
+                        <textarea id="message" placeholder="Tell us about your experience..."></textarea>
+                    </div>
+                    <button class="submit-btn" onclick="submitReview()">
+                        <i class="fas fa-paper-plane"></i> Submit Review
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header fade-in">
+                <h2>Get in Touch</h2>
+                <div class="divider"></div>
+                <p>Ready to explore Morocco? Contact Simo directly — he's always happy to help plan your perfect trip.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3>WhatsApp</h3>
+                    <a href="https://wa.me/212667647308" target="_blank">+212 6 67 64 73 08</a>
+                    <p>Fastest response — chat anytime!</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Phone Call</h3>
+                    <a href="tel:+212667647308">+212 6 67 64 73 08</a>
+                    <p>Available 7 days a week</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3>Email</h3>
+                    <a href="mailto:gramta111@gmail.com">gramta111@gmail.com</a>
+                    <p>For detailed itineraries & bookings</p>
+                </div>
+                <div class="contact-card fade-in">
+                    <div class="contact-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>Based In</h3>
+                    <p>Marrakech, Morocco</p>
+                    <p>Serving all of Morocco</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">MOHAMED (Simo)</div>
+            <p class="footer-tagline">Transport Touristique · Excursions · City Visits · Circuits · Transfers</p>
+            <div class="social-links">
+                <a href="https://wa.me/212667647308" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                <a href="mailto:gramta111@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+212667647308" title="Phone"><i class="fas fa-phone"></i></a>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Mohamed (Simo) — Tourist Transport Morocco. All rights reserved.</p>
+                <p style="margin-top: 0.5rem; font-size: 0.8rem;">Designed with ❤️ for travelers worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+            navLinks.style.position = 'absolute';
+            navLinks.style.top = '100%';
+            navLinks.style.left = '0';
+            navLinks.style.right = '0';
+            navLinks.style.background = 'rgba(26, 26, 46, 0.98)';
+            navLinks.style.flexDirection = 'column';
+            navLinks.style.padding = '1rem';
+            navLinks.style.gap = '1rem';
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(26, 26, 46, 0.98)';
+                navbar.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.background = 'rgba(26, 26, 46, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Review submission
+        function submitReview() {
+            const name = document.getElementById('name').value;
+            const message = document.getElementById('message').value;
+
+            if (!name || !message) {
+                alert('Please fill in your name and review message.');
+                return;
+            }
+
+            alert('Thank you for your review, ' + name + '! Simo will be thrilled to read it. 🌟\n\n(Note: In a live website, this would be sent to the server and displayed after approval.)');
+
+            // Clear form
+            document.getElementById('name').value = '';
+            document.getElementById('country').value = '';
+            document.getElementById('message').value = '';
+        }
+    </script>
+</body>
+</html>
